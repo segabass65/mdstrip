@@ -1,0 +1,28 @@
+[project]
+name = "mdstrip"
+description = ""
+version = "1.0"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = "~=3.13.0"
+dependencies = [
+  "beartype~=0.23.0",
+  "beautifulsoup4~=4.15.0",
+  "gitpython~=3.2.0",
+  "linkify-it-py~=2.2.0",
+  "markdown-it-py[linkify]~=4.2.0",
+  "pyjson5~=2.0.0",
+  "rfc3986~=2.0.0"
+]
+
+[dependency-groups]
+dev = ["pylint~=4.1.0"]
+
+[[project.authors]]
+name = "SegaBASS (segabass65)"
+email = "segabass65@proton.me"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
