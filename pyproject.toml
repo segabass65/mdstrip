@@ -1,10 +1,15 @@
 [project]
 name = "mdstrip"
-description = ""
+description = """\
+Utility for converting local repository \
+Markdown files into public-ready documents\
+"""
 version = "1.0"
+
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+
 requires-python = "~=3.13.0"
 dependencies = [
   "beartype~=0.23.0",

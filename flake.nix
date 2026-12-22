@@ -1,5 +1,8 @@
 {
-  description = "";
+  description = ''
+    🧹 Utility for converting local repository
+    Markdown files into public-ready documents
+  '';
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";

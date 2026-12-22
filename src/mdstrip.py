@@ -12,15 +12,41 @@ from managers.repo import RepoManager
 
 
 if __name__ == "__main__":
-    arg_parser = ArgumentParser(description="")
+    arg_parser = ArgumentParser(
+        description=(
+            "utility for converting local repository"
+            "markdown files into public-ready documents"
+        )
+    )
 
-    _ = arg_parser.add_argument("md_path", type=Path, help="")
-    _ = arg_parser.add_argument("output_path", type=Path, help="")
-
-    _ = arg_parser.add_argument("-r", "--repo-path", type=Path, help="")
-    _ = arg_parser.add_argument("-c", "--config-path", type=Path, help="")
     _ = arg_parser.add_argument(
-        "-p", "--config-dir-paths", type=Path, nargs="+", help=""
+        "md_path", type=Path, help="path to input markdown file"
+    )
+    _ = arg_parser.add_argument(
+        "output_path", type=Path, help="path to output markdown file"
+    )
+
+    _ = arg_parser.add_argument(
+        "-r",
+        "--repo-path",
+        type=Path,
+        help="path to git repo dir (default: '.')"
+    )
+    _ = arg_parser.add_argument(
+        "-c",
+        "--config-path",
+        type=Path,
+        help="path to config file (default: 'mdstrip.jsonc')"
+    )
+    _ = arg_parser.add_argument(
+        "-p",
+        "--config-dir-paths",
+        type=Path,
+        nargs="+",
+        help=(
+            "paths to dirs to search for config file"
+            "(default: '.' \"$XDG_CONFIG_HOME\" \"$APPDATA\")"
+        )
     )
 
     args = arg_parser.parse_args()
