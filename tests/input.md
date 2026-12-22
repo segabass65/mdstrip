@@ -1,81 +1,56 @@
-<h1 align="center">
-  <img src="assets/icon.png" width="256"><br/>
-  Minecraft Pack Environment 📦
-</h1>
+# Markdown links
 
-A development environment and template designed to automate the<!--
---> packaging process for Minecraft resource packs and data packs.
+- File: [file](README.md)
+- Directory: [directory](src/)
+- Nested directory: [nested directory](src/managers/)
+- Missing file: [missing file](docs/missing.md)
+- Missing directory: [missing directory](docs/missing/)
+- Absolute URL: [absolute](https://example.com/docs)
 
-## 🔗 Dependencies
+- Relative image: ![icon](assets/icon.png)
+- Absolute image: ![remote](https://example.com/icon.png)
 
-### ❄️ Nix (Recommended)
-
-This repository uses [Nix](https://nixos.org) to provide a consistent<!--
---> development environment via `nix develop` with all the necessary tools.
-
-> [!WARNING]
-> Nix is natively supported only on Unix-like operating<!--
---> systems (GNU/Linux and macOS). Windows users<!--
---> can use it via WSL2 (Windows Subsystem for Linux).
-
-### ✍️ Manual Installation (Alternative)
-If you prefer not to use Nix, or if you are on a<!--
---> system that doesn't support it, you can install<!--
---> all the required tools manually. You will need:
-
-* [GNU Make](https://ftp.gnu.org/gnu/make/) –<!--
---> For automating the packaging process.
-* [minizip-ng](https://github.com/zlib-ng/minizip-ng) –<!--
---> For packaging of zip archives.
-* [yq](https://github.com/mikefarah/yq) – For parsing TOML.
-<h1 align="center">
-  <img src="assets/icon.png" width="256"><br/>
-  Minecraft Pack Environment 📦
-</h1>
-
-## ⚙️ Configuration
-
-Project metadata and build paths (such as the pack name,<!--
---> version, and source directories) are configured in the<!--
---> [`project.toml`](project.toml) file. The structure of this<!--
---> file is heavily inspired by the Python `pyproject.toml` specification.
+# HTML block
 
 <h1>
-  <a href="project.toml">project.toml</a>
-  <a href="src/">src</a>
-  <a href="packs/">packs</a>
+  <a href="README.md">file</a>
+  <a href="src/">directory</a>
+  <a href="src/managers/">nested directory</a>
+  <a href="docs/missing.md">missing file</a>
+  <a href="docs/missing/">missing directory</a>
+  <a href="https://example.com/docs">absolute</a>
 </h1>
 
-## 🛠️ Packaging
+<h1>
+  <img src="assets/icon.png" alt="relative image">
+  <img src="https://example.com/icon.png" alt="absolute image">
+</h1>
+
+# GitHub alerts
 
 > [!NOTE]
-> 📁 [`src/`](src/) – Contains the source files of the pack.
->
-> 📦 [`packs/`](packs/) – Contains final, ready-to-use packs.
+> This is a note.
 
-1. **Enter the Nix development environment:**
-    Open your terminal in the root directory of the<!--
-    --> repository and run the command below. This will<!--
-    --> automatically download and install all necessary tools:
+> [!TIP]
+> This is a tip.
 
-    ```bash
-    nix develop
-    ```
+> [!IMPORTANT]
+> This is important.
 
-2. **Build the pack:**
-    Inside the Nix environment, run the following command to package:
+> [!WARNING]
+> This is a warning.
 
-    ```bash
-    make
-    ```
+> [!CAUTION]
+> This is a caution.
 
-## ⚖️ License & Ownership
+# Code block
 
-This repository is licensed under the [MIT License](LICENSE).
+The HTML below is inside a fenced code block and must not be treated as an
+HTML block:
 
-* **The Environment:** This **license applies** strictly to the<!--
---> automation scripts and configurations provided by the author.
-* **Your Content:** This **license does not apply** to any<!--
---> resource packs, data packs, textures, or models that you create.<!--
---> Everything you add for your packs belongs entirely to you. You are<!--
---> free to distribute your packs under any license you choose.
+```html
+<div>
+  <img src="assets/icon.png">
+  <a href="README.md">README</a>
+</div>
+```
