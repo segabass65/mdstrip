@@ -1,8 +1,8 @@
 from typing import cast
 
-from managers.config import ConfigManager
-from managers.markdown import MarkdownManager
-from managers.repo import RepoManager
+from src.managers.config import ConfigManager
+from src.managers.markdown import MarkdownManager
+from src.managers.repo import RepoManager
 
 
 class Controller:

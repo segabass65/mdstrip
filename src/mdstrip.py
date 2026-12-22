@@ -5,10 +5,10 @@ from pathlib import Path
 from sys import exit as sys_exit
 from typing import cast
 
-from controller import Controller
-from managers.config import ConfigManager
-from managers.markdown import MarkdownManager
-from managers.repo import RepoManager
+from src.controller import Controller
+from src.managers.config import ConfigManager
+from src.managers.markdown import MarkdownManager
+from src.managers.repo import RepoManager
 
 
 if __name__ == "__main__":
