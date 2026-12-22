@@ -9,7 +9,7 @@ from typing import Any, cast
 from beartype.door import is_bearable
 from pyjson5 import load
 
-from src.managers.repo import RepoManager
+from managers.repo import RepoManager
 
 
 class ConfigManager:
