@@ -1,6 +1,6 @@
 PROJECT_FILE ?= pyproject.toml
 
-override get = $(shell tomlq -r '$(1)' '$(PROJECT_FILE)')
+override get = $(shell tomlq -r "$(1)" "$(PROJECT_FILE)")
 
 PROJECT_NAME := $(call get,.project.name)
 
@@ -14,9 +14,9 @@ SRC_DIR := $(call get,.tool.mdstrip.dirs.src)
 all: build
 
 diagrams:
-	@uv run pyreverse $$(find '$(SRC_DIR)' -type f -name "*.py") -o png \
-	--source-roots '$(SRC_DIR)' -d '$(ASSETS_DIR)'
+	@uv run pyreverse $$(find "$(SRC_DIR)" -type f -name "*.py") -o png \
+	--source-roots "$(SRC_DIR)" -d "$(ASSETS_DIR)"
 
 build:
-	@uv run nuitka '$(SRC_DIR)/$(PROJECT_NAME).py' --onefile \
-	--output-dir='$(BUILD_DIR)' --output-filename='$(PROJECT_NAME)'
+	@uv run nuitka "$(SRC_DIR)/$(PROJECT_NAME).py"--onefile \
+	--output-dir="$(BUILD_DIR)" --output-filename="$(PROJECT_NAME)"
