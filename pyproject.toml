@@ -28,6 +28,11 @@ dev = ["pylint~=4.1.0"]
 name = "SegaBASS (segabass65)"
 email = "segabass65@proton.me"
 
+[tool.mdstrip.dirs]
+assets = "assets"
+build = "build"
+src = "src"
+
 [tool.pyright]
 venvPath = "."
 venv = ".venv"

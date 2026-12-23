@@ -6,5 +6,6 @@
     graphviz
     nixd
     uv
+    yq
   ];
 }
