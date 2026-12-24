@@ -28,9 +28,15 @@ dev = ["pylint~=4.1.0"]
 name = "SegaBASS (segabass65)"
 email = "segabass65@proton.me"
 
+[project.urls]
+Author = "https://github.com/segabass65"
+Repository = "https://github.com/segabass65/mdstrip"
+
 [tool.mdstrip.dirs]
 assets = "assets"
 build = "build"
+dist = "dist"
+pkgs = "pkgs"
 src = "src"
 
 [tool.pyright]

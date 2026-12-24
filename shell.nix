@@ -3,8 +3,12 @@
 
   nativeBuildInputs = with pkgs; [
     basedpyright
+    dpkg
+    fpm
     graphviz
+    libarchive
     nixd
+    rpm
     uv
     yq
   ];

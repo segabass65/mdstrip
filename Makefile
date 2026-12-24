@@ -7,16 +7,29 @@ PREFIX ?= /usr/local
 override _get = $(shell tomlq -r "$(1)" "$(PROJECT_FILE)")
 
 PROJECT_NAME := $(call _get,.project.name)
+DESCRIPTION := $(call _get,.project.description)
+VERSION := $(call _get,.project.version)
+
+LICENSE := $(call _get,.project.license)
+
+AUTHOR_NAME := $(call _get,.project.authors[0].name)
+AUTHOR_EMAIL := $(call _get,.project.authors[0].email)
+
+REPOSITORY_URL := $(call _get,.project.urls.Repository)
 
 ASSETS_DIR := $(call _get,.tool.mdstrip.dirs.assets)
 BUILD_DIR := $(call _get,.tool.mdstrip.dirs.build)
+DIST_DIR := $(call _get,.tool.mdstrip.dirs.dist)
+PKGS_DIR := $(call _get,.tool.mdstrip.dirs.pkgs)
 SRC_DIR := $(call _get,.tool.mdstrip.dirs.src)
+
+MAINTAINER ?= $(AUTHOR_NAME) <$(AUTHOR_EMAIL)>
 
 BIN_FILE := $(BUILD_DIR)/$(PROJECT_NAME)
 INSTALLED_FILE := $(DESTDIR)/$(PREFIX)/bin/$(PROJECT_NAME)
 
 
-.PHONY: all build diagrams
+.PHONY: all diagrams build install uninstall package release
 
 all: build
 
@@ -30,7 +43,31 @@ build:
 
 install:
 	@[ -f "$(BIN_FILE)" ] || $(MAKE)
-	install "$(BIN_FILE)" "$(INSTALLED_FILE)" -D -m 755
+	install -D -m 755 "$(BIN_FILE)" "$(INSTALLED_FILE)"
 
 uninstall:
 	rm -f "$(INSTALLED_FILE)"
+
+package:
+	@$(MAKE) install DESTDIR="$(DIST_DIR)" PREFIX=usr
+
+	@fpm \
+		--description "$(DESCRIPTION)" \
+		--license "$(LICENSE)" \
+		--url "$(REPOSITORY_URL)" \
+		--vendor "$(AUTHOR_NAME)" \
+		-C "$(DIST_DIR)" \
+		-f \
+		-m "$(MAINTAINER)" \
+		-n "$(PROJECT_NAME)" \
+		-p "$(PKGS_DIR)" \
+		-s dir \
+		-t "$(PKG_TYPE)" \
+		-v "$(VERSION)" \
+		-x .gitignore \
+		.
+
+release:
+	@$(MAKE) package
+	@$(MAKE) package PKG_TYPE=pacman
+	@$(MAKE) package PKG_TYPE=rpm
